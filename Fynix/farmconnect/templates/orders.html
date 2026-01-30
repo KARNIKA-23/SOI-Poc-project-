@@ -1,0 +1,6 @@
+<h2>📦 Order History</h2>
+{% for o in orders %}
+<p>{{ o.product.name }} – ₹{{ o.total_price }}</p>
+{% empty %}
+<p>No orders yet</p>
+{% endfor %}

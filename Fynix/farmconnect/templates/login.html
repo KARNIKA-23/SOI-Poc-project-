@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FarmConnect | Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+/* BACKGROUND */
+body{
+    height:100vh;
+    background:
+      linear-gradient(120deg, rgba(0,0,0,.65), rgba(0,0,0,.65)),
+      url("https://images.unsplash.com/photo-1605000797499-95a51c5269ae");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* GLASS CARD */
+.login-box{
+    width:420px;
+    padding:35px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(18px);
+    border-radius:22px;
+    box-shadow:0 25px 60px rgba(0,0,0,.5);
+    color:white;
+    animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* LOGO */
+.logo{
+    text-align:center;
+    margin-bottom:20px;
+}
+.logo h1{
+    font-weight:600;
+    letter-spacing:1px;
+}
+.logo span{
+    color:#7CFF8A;
+}
+
+/* INPUTS */
+input{
+    width:100%;
+    padding:14px;
+    margin:12px 0;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.25);
+    color:white;
+    font-size:14px;
+}
+
+input::placeholder{
+    color:#ddd;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:14px;
+    margin-top:15px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(135deg,#38ef7d,#11998e);
+    color:#003d2d;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 10px 25px rgba(0,0,0,.4);
+}
+
+/* LINKS */
+.links{
+    text-align:center;
+    margin-top:18px;
+    font-size:14px;
+}
+
+.links a{
+    color:#7CFF8A;
+    text-decoration:none;
+    font-weight:500;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+    <div class="logo">
+        <h1>🌾 <span>Farm</span>Connect</h1>
+        <p>Buyer / Farmer Login</p>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button>Login</button>
+    </form>
+
+    <div class="links">
+        <p>New user? <a href="{% url 'register' %}">Register</a></p>
+        <p><a href="{% url 'admin_login' %}">Admin Login</a></p>
+    </div>
+</div>
+
+</body>
+</html>
